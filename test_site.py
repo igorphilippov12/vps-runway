@@ -46,4 +46,4 @@ class SiteTests(unittest.TestCase):
     def test_sitemap(self):
         tree = ElementTree.parse(DOCS / 'sitemap.xml')
         urls = [e.text for e in tree.findall('.//{*}loc')]
-        self.assertCountEqual(urls, [SITE, SITE+'ru.html'])
+        self.assertCountEqual(urls, [SITE, SITE+'ru.html', SITE+'traffic.html', SITE+'traffic-ru.html'])

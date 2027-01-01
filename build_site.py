@@ -1,5 +1,6 @@
 """Build the bilingual, crawlable landing pages from docs/index.html."""
 import json
+from traffic_page import traffic_page
 import re
 from html import escape, unescape
 from pathlib import Path
@@ -46,6 +47,7 @@ def page(source, lang):
     html = re.sub(r'<title>.*?</title>', f'<title>{title}</title>', html)
     html = re.sub(r'<meta name="description" content="[^"]*">', f'<meta name="description" content="{desc}">', html)
     if ru:
+        html = html.replace('href="traffic.html"', 'href="traffic-ru.html"')
         def localize(m):
             en = escape(unescape(m[2]), quote=True)
             return f'data-en="{en}" data-ru="{m[1]}">{escape(unescape(m[1]))}<'
@@ -60,7 +62,9 @@ if __name__ == '__main__':
     source = (DOCS / 'index.html').read_text('utf8')
     for lang, name in [('en','index.html'),('ru','ru.html')]:
         (DOCS / name).write_bytes(page(source, lang).encode())
-    entries = ''.join(f'  <url><loc>{SITE}{name}</loc></url>\n' for name in ('', 'ru.html'))
+        traffic = 'traffic.html' if lang == 'en' else 'traffic-ru.html'
+        (DOCS / traffic).write_bytes(traffic_page(SITE, REPO, lang).encode())
+    entries = ''.join(f'  <url><loc>{SITE}{name}</loc></url>\n' for name in ('', 'ru.html', 'traffic.html', 'traffic-ru.html'))
     sitemap = ('<?xml version="1.0" encoding="UTF-8"?>\n'
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + entries + '</urlset>\n')
     (DOCS / 'sitemap.xml').write_bytes(sitemap.encode())

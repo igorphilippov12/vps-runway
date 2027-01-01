@@ -79,6 +79,7 @@ function translate(){
   $('lang').hreflang=t('ru','en')
   document.title=t('VPS Runway · Hosting cost calculator','VPS Runway · Калькулятор расходов на VPS')
   $('shared').textContent=''
+  $('traffic-link').href=t('traffic.html','traffic-ru.html')
   $('guide').href='https://github.com/igorphilippov12/vps-runway'+t('#readme','/blob/main/README.ru.md')
   labels()
   calculate()

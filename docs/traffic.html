@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPS traffic calculator · VPS Runway</title>
+<meta name="description" content="Will your transfer quota last until reset? Estimate overage and a daily traffic budget.">
+<link rel="canonical" href="https://igorphilippov12.github.io/vps-runway/traffic.html">
+<link rel="alternate" hreflang="en" href="https://igorphilippov12.github.io/vps-runway/traffic.html">
+<link rel="alternate" hreflang="ru" href="https://igorphilippov12.github.io/vps-runway/traffic-ru.html">
+<meta property="og:title" content="VPS traffic calculator · VPS Runway">
+<meta property="og:description" content="Will your transfer quota last until reset? Estimate overage and a daily traffic budget.">
+<meta property="og:url" content="https://igorphilippov12.github.io/vps-runway/traffic.html">
+<meta property="og:image" content="https://igorphilippov12.github.io/vps-runway/cover.png">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="traffic.css">
+<script defer src="traffic.js"></script>
+<body>
+<header><nav>
+<a class="brand" href="./"><img src="logo.svg" width="32" height="32" alt="">VPS <em>Runway</em></a>
+<a class="wide" href="https://github.com/igorphilippov12/vps-runway">GitHub ↗</a>
+<a class="button" href="traffic-ru.html">RU</a>
+</nav></header>
+<main>
+<a class="label" href="./">← Hosting cost calculator</a>
+<h1>VPS traffic calculator</h1>
+<p>Will your transfer quota last until reset? Estimate overage and a daily traffic budget.</p>
+<div class="pair">
+<div id="fields">
+<div class="heading"><h2>Data transfer</h2>
+<select id="unit" aria-label="Unit"><option>GB</option><option>GiB</option><option>TB</option><option>TiB</option></select></div>
+<label>Included per period<input inputmode="decimal" id="quota" value="3000"></label>
+<label>Used so far<input inputmode="decimal" id="used" value="2400"></label>
+<label>Full days elapsed<input inputmode="numeric" id="age" value="20"></label>
+<label>Total days in period<input inputmode="numeric" id="period" value="30"></label>
+<button id="example">Reset example</button>
+</div>
+<div aria-live="polite">
+<noscript>Enable JavaScript for the forecast.</noscript>
+<p id="invalid" hidden>Enter a positive quota and nonnegative usage with up to 3 decimal places. Use whole days, at least one elapsed and one remaining, up to 366 total.</p>
+<div id="result" hidden>
+<strong id="risk">Likely over quota</strong>
+<strong id="safe">On track until reset</strong>
+<strong id="empty">Quota exhausted</strong>
+<div class="track"><div id="meter"></div></div>
+<p>Daily budget</p>
+<b id="daily"></b>
+<dl>
+<dt>Average speed budget</dt><dd id="speed"></dd>
+<dt>Remaining data</dt><dd id="remaining"></dd>
+<dt>Days until reset</dt><dd id="days"></dd>
+<dt>Hours to early depletion</dt><dd id="time"></dd>
+<dt>Projected total</dt><dd id="projected"></dd>
+<dt>Projected overage</dt><dd id="excess"></dd>
+</dl>
+</div>
+</div>
+</div>
+<h2>How the estimate works</h2>
+<p>Use a fixed reset period and usage through the last full day. With 2,400 GB used in 20 days, the average is 120 GB/day. The last 600 GB will last 5 days. To cover 10 days, keep the average at 60 GB/day or less.</p>
+<p>Choose the same unit for both readings. 1 TB = 1,000 GB and 1 TiB = 1,024 GiB. Speed assumes continuous use. Results are rounded estimates. Inputs stay in this tab.</p>
+<footer><a href="https://github.com/igorphilippov12/vps-runway/blob/main/docs/traffic.js">Source code ↗</a><a href="https://github.com/igorphilippov12/vps-runway/issues/new/choose">Send feedback ↗</a></footer>
+</main></body></html>

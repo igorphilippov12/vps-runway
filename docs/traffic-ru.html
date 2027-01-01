@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калькулятор трафика VPS · VPS Runway</title>
+<meta name="description" content="Хватит ли пакета до обновления? Рассчитайте возможный перерасход и доступный трафик в сутки.">
+<link rel="canonical" href="https://igorphilippov12.github.io/vps-runway/traffic-ru.html">
+<link rel="alternate" hreflang="en" href="https://igorphilippov12.github.io/vps-runway/traffic.html">
+<link rel="alternate" hreflang="ru" href="https://igorphilippov12.github.io/vps-runway/traffic-ru.html">
+<meta property="og:title" content="Калькулятор трафика VPS · VPS Runway">
+<meta property="og:description" content="Хватит ли пакета до обновления? Рассчитайте возможный перерасход и доступный трафик в сутки.">
+<meta property="og:url" content="https://igorphilippov12.github.io/vps-runway/traffic-ru.html">
+<meta property="og:image" content="https://igorphilippov12.github.io/vps-runway/cover.png">
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="traffic.css">
+<script defer src="traffic.js"></script>
+<body>
+<header><nav>
+<a class="brand" href="ru.html"><img src="logo.svg" width="32" height="32" alt="">VPS <em>Runway</em></a>
+<a class="wide" href="https://github.com/igorphilippov12/vps-runway">GitHub ↗</a>
+<a class="button" href="traffic.html">EN</a>
+</nav></header>
+<main>
+<a class="label" href="ru.html">← Калькулятор расходов</a>
+<h1>Калькулятор трафика VPS</h1>
+<p>Хватит ли пакета до обновления? Рассчитайте возможный перерасход и доступный трафик в сутки.</p>
+<div class="pair">
+<div id="fields">
+<div class="heading"><h2>Пакет трафика</h2>
+<select id="unit" aria-label="Единица"><option>GB</option><option>GiB</option><option>TB</option><option>TiB</option></select></div>
+<label>Лимит на период<input inputmode="decimal" id="quota" value="3000"></label>
+<label>Уже потрачено<input inputmode="decimal" id="used" value="2400"></label>
+<label>Прошло полных суток<input inputmode="numeric" id="age" value="20"></label>
+<label>Всего суток в периоде<input inputmode="numeric" id="period" value="30"></label>
+<button id="example">Вернуть пример</button>
+</div>
+<div aria-live="polite">
+<noscript>Для расчёта включите JavaScript.</noscript>
+<p id="invalid" hidden>Укажите положительный лимит и расход от нуля, до трёх знаков после запятой. Введите целые сутки, минимум одни прошли и одни остались, всего до 366.</p>
+<div id="result" hidden>
+<strong id="risk">Возможен перерасход</strong>
+<strong id="safe">Хватит до обновления</strong>
+<strong id="empty">Пакет исчерпан</strong>
+<div class="track"><div id="meter"></div></div>
+<p>Доступно в сутки</p>
+<b id="daily"></b>
+<dl>
+<dt>Средняя скорость в пределах лимита</dt><dd id="speed"></dd>
+<dt>Остаток</dt><dd id="remaining"></dd>
+<dt>Суток до обновления</dt><dd id="days"></dd>
+<dt>Часов до досрочного исчерпания</dt><dd id="time"></dd>
+<dt>Прогноз за период</dt><dd id="projected"></dd>
+<dt>Сверх пакета</dt><dd id="excess"></dd>
+</dl>
+</div>
+</div>
+</div>
+<h2>Как устроен прогноз</h2>
+<p>Для пакета с фиксированной датой обновления укажите расход за полные сутки. Если за 20 суток ушло 2 400 GB, средний расход составляет 120 GB в сутки. Оставшихся 600 GB хватит на 5 суток. Чтобы растянуть их на 10 суток, нужно расходовать до 60 GB в сутки.</p>
+<p>Выберите общую единицу для обоих значений. 1 TB = 1 000 GB, а 1 TiB = 1 024 GiB. Скорость рассчитана для непрерывной передачи. Результаты округлены. Введённые числа остаются во вкладке.</p>
+<footer><a href="https://github.com/igorphilippov12/vps-runway/blob/main/docs/traffic.js">Код расчёта ↗</a><a href="https://github.com/igorphilippov12/vps-runway/issues/new/choose">Оставить отзыв ↗</a></footer>
+</main></body></html>

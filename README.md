@@ -2,7 +2,7 @@
 
 # VPS Runway
 
-[**Open calculator**](https://igorphilippov12.github.io/vps-runway/) · [**Hosting demo**](https://igorphilippov12.github.io/vps-runway/demo.html) · [**Budget demo**](https://igorphilippov12.github.io/vps-runway/budgets.html)
+[**Open calculator**](https://igorphilippov12.github.io/vps-runway/) · [**Traffic calculator**](https://igorphilippov12.github.io/vps-runway/traffic.html) · [**Hosting demo**](https://igorphilippov12.github.io/vps-runway/demo.html) · [**Budget demo**](https://igorphilippov12.github.io/vps-runway/budgets.html)
 
 **When will your next server renewal exceed your balance?** See the first funding gap for each hosting account, even when hourly charges and fixed renewals share one wallet.
 
