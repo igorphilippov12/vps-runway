@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.0
+
+- Forecast finite monthly schedules with month-end clamping in a fixed UTC offset.
+- Exclude cancelled charges from reports and alerts with `active: false`.
+- Active manual charges now reject unknown fields to catch misspelled schedule options.
+
 ## 0.5.0
 
 - Install the CLI from a Python wheel with no runtime dependencies.

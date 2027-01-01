@@ -8,7 +8,7 @@
 
 **When will your next server renewal exceed your balance?** See the first funding gap for each hosting account, even when hourly charges and fixed renewals share one wallet.
 
-[**Download offline demo**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.5.0/vps-runway-demo.html) · [Русский](README.ru.md) · [Mobile preview](docs/en-mobile.png) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+[**Download offline demo**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.6.0/vps-runway-demo.html) · [Русский](README.ru.md) · [Mobile preview](docs/en-mobile.png) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
 
 ![VPS Runway dashboard showing three fictional accounts, a stepped balance forecast, upcoming renewals and traffic pools](docs/en.png)
 
@@ -17,7 +17,7 @@
 Use Python 3.10+ in an activated virtual environment. The wheel comes directly from GitHub Releases.
 
 ```sh
-python -m pip install https://github.com/igorphilippov12/vps-runway/releases/download/v0.5.0/vps_runway-0.5.0-py3-none-any.whl
+python -m pip install https://github.com/igorphilippov12/vps-runway/releases/download/v0.6.0/vps_runway-0.6.0-py3-none-any.whl
 vps-runway
 ```
 
@@ -25,7 +25,7 @@ Open `report.html` for the fictional demo. Use `vps-runway my.local.json` for yo
 
 ### One-file CLI
 
-Download [vps-runway.pyz](https://github.com/igorphilippov12/vps-runway/releases/download/v0.5.0/vps-runway.pyz) and run it with Python 3.10+ in a folder where you can write files. The archive includes the HTML template and a fictional dataset. No external Python packages or account required.
+Download [vps-runway.pyz](https://github.com/igorphilippov12/vps-runway/releases/download/v0.6.0/vps-runway.pyz) and run it with Python 3.10+ in a folder where you can write files. The archive includes the HTML template and a fictional dataset. No external Python packages or account required.
 
 ```sh
 python vps-runway.pyz
@@ -81,6 +81,15 @@ Use a unique account name, a three-letter currency code and decimal strings for 
 
 **Exit codes** · 0 success · 1 invalid data or provider failure · 2 funding risk within the requested hours or invalid CLI syntax. A failed refresh can leave an older report on disk. Check its timestamp.
 
+### Monthly renewals in the CLI
+
+Try [examples/monthly.json](examples/monthly.json) with `vps-runway examples/monthly.json`. With €45 and no daily spend, three €20 renewals leave the third uncovered. Replace the dates with your own before scheduling checks.
+
+- Add `"monthly_count": 3` to a manual charge for three payments **including** the first due date. Use 1–120 payments within 3,650 days. Without this field the charge runs once.
+- January 31 becomes February 28 or 29, then March 31. The original UTC offset stays fixed. Use separate dates for daylight-saving changes.
+- Earlier installments are assumed settled in the current balance. The forecast includes only the specified payments. Extend the count or advance the schedule before the final one. A fully expired active schedule raises a configuration error.
+- Set `"active": false` on a cancelled charge to omit it from the report and alerts. Adjust daily spend separately. Active charges accept only name, due, price, monthly_count and active.
+
 ### Cloud budgets
 
 [DigitalOcean](https://docs.digitalocean.com/reference/api/reference/billing/) and [Linode](https://techdocs.akamai.com/linode-api/reference/get-account) expose usage estimates. **Budget left** is your own USD limit minus the reported usage. It is not prepaid credit. A negative number indicates an overrun. Set a positive daily estimate in USD to project when the remaining budget would run out at a constant rate. This projection ignores future billing resets, taxes and changes in usage.
@@ -96,7 +105,7 @@ Copy [examples/budgets.json](examples/budgets.json) outside this folder. Delete 
 python runway.py ../budgets.local.json
 ```
 
-[Download the offline budget example](https://github.com/igorphilippov12/vps-runway/releases/download/v0.5.0/vps-runway-budgets.html) to see both modes without credentials.
+[Download the offline budget example](https://github.com/igorphilippov12/vps-runway/releases/download/v0.6.0/vps-runway-budgets.html) to see both modes without credentials.
 
 ### Optional connections
 

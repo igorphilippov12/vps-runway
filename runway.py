@@ -1,5 +1,6 @@
 """VPS Runway. Forecast independent prepaid balances. Python 3.10+."""
 import argparse
+from calendar import monthrange
 import json
 import os
 import re
@@ -31,11 +32,42 @@ def label(value):
     return value.strip()
 
 
-def instant(value):
+def billing_date(value):
     t = datetime.fromisoformat(value.replace('Z', '+00:00'))
     if t.tzinfo is None:
         raise ValueError("Use timestamps with a UTC offset")
-    return t.astimezone(UTC)
+    return t
+
+
+def scheduled_charges(charges, now):
+    """Expand a finite calendar schedule in the original fixed offset."""
+    for charge in charges:
+        active = charge.get('active', True)
+        if type(active) is not bool:
+            raise ValueError("active must be true or false")
+        if not active:
+            continue
+        if set(charge) - {'name', 'due', 'price', 'active', 'monthly_count'}:
+            raise ValueError("Unknown charge field. Check the monthly_count and active keys")
+        first = billing_date(charge['due'])
+        count = charge.get('monthly_count', 1)
+        if type(count) is not int or not 1 <= count <= 120:
+            raise ValueError("monthly_count must be an integer from 1 to 120")
+        future = False
+        for offset in range(count):
+            # Always anchor to the original day, even after a short month.
+            year, month = divmod(first.month - 1 + offset, 12)
+            year += first.year
+            month += 1
+            day = min(first.day, monthrange(year, month)[1])
+            delta = first.replace(year=year, month=month, day=day).astimezone(UTC) - now
+            seconds = delta.days * 86400 + delta.seconds
+            if seconds < 0:
+                continue
+            future = True
+            yield charge, seconds
+        if not future:
+            raise ValueError("Update past charges or extend the schedule, or mark it inactive")
 
 
 def forecast(balance, daily, charges):
@@ -130,12 +162,10 @@ def account(config, now, demo=False):
     balance = amount(config['balance'], signed=True)
     daily = amount(config['daily'])
     events = []
-    for obj in config.get('charges', []):
-        if demo:
-            seconds = int(amount(obj['hours']) * 3600)
-        else:
-            delta = instant(obj['due']) - now
-            seconds = delta.days * 86400 + delta.seconds
+    charges = config.get('charges', [])
+    schedule = (((obj, int(amount(obj['hours']) * 3600)) for obj in charges)
+                if demo else scheduled_charges(charges, now))
+    for obj, seconds in schedule:
         if not 0 <= seconds <= 86400 * 3650:
             raise ValueError("Update past charges or dates beyond ten years")
         events.append(dict(name=label(obj['name']), seconds=seconds, price=amount(obj['price'])))

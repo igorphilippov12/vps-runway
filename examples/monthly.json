@@ -1,0 +1,12 @@
+{
+  "accounts": [{
+    "name": "Example hosting",
+    "currency": "EUR",
+    "balance": "45",
+    "daily": "0",
+    "charges": [
+      {"name": "Storage", "due": "2030-01-31T12:00:00+03:00", "price": "20", "monthly_count": 3},
+      {"name": "Retired VPS", "due": "2026-01-01T00:00:00Z", "price": "75", "active": false}
+    ]
+  }]
+}

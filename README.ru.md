@@ -6,9 +6,9 @@
 
 [**Открыть калькулятор**](https://igorphilippov12.github.io/vps-runway/ru.html) · [**Калькулятор трафика**](https://igorphilippov12.github.io/vps-runway/traffic-ru.html) · [**Демо хостингов**](https://igorphilippov12.github.io/vps-runway/demo.html) · [**Демо бюджетов**](https://igorphilippov12.github.io/vps-runway/budgets.html)
 
-**Когда на продление сервера впервые не хватит денег?** Прогноз по каждому хостингу с учётом суточного расхода и разовых платежей.
+**Когда на продление сервера впервые не хватит денег?** Прогноз по каждому хостингу с учётом суточного расхода, разовых и ежемесячных платежей.
 
-[**Скачать демо без установки**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.5.0/vps-runway-demo.html) · [English](README.md) · [На телефоне](docs/ru-mobile.png) · [Как помочь](CONTRIBUTING.md) · [Лицензия MIT](LICENSE)
+[**Скачать демо без установки**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.6.0/vps-runway-demo.html) · [English](README.md) · [На телефоне](docs/ru-mobile.png) · [Как помочь](CONTRIBUTING.md) · [Лицензия MIT](LICENSE)
 
 ![Три вымышленных счёта, график баланса, сроки оплаты и трафик](docs/ru.png)
 
@@ -17,7 +17,7 @@
 Для Python 3.10+ в активном виртуальном окружении. Пакет скачивается из релиза GitHub.
 
 ```sh
-python -m pip install https://github.com/igorphilippov12/vps-runway/releases/download/v0.5.0/vps_runway-0.5.0-py3-none-any.whl
+python -m pip install https://github.com/igorphilippov12/vps-runway/releases/download/v0.6.0/vps_runway-0.6.0-py3-none-any.whl
 vps-runway
 ```
 
@@ -25,7 +25,7 @@ vps-runway
 
 ## Запуск одним файлом
 
-Скачайте [vps-runway.pyz](https://github.com/igorphilippov12/vps-runway/releases/download/v0.5.0/vps-runway.pyz). Перейдите в папку загрузки и выполните команду с Python 3.10 или новее. Библиотеки и аккаунт не нужны.
+Скачайте [vps-runway.pyz](https://github.com/igorphilippov12/vps-runway/releases/download/v0.6.0/vps-runway.pyz). Перейдите в папку загрузки и выполните команду с Python 3.10 или новее. Библиотеки и аккаунт не нужны.
 
 ```sh
 python vps-runway.pyz
@@ -76,6 +76,15 @@ python runway.py ../my.local.json --check 72 -o ../report.html
 
 Код завершения 0 означает успех, 1 — ошибку данных или провайдера, 2 — риск нехватки средств в заданный срок либо ошибку аргументов командной строки. Если сбор не удался, предыдущий отчёт может остаться на диске. Проверяйте время снимка.
 
+### Ежемесячные платежи в CLI
+
+Запустите `vps-runway examples/monthly.json` с [примером](examples/monthly.json). При балансе 45 € и нулевом суточном расходе денег хватит на два из трёх списаний по 20 €. Для регулярных проверок подставьте свои даты.
+
+- Укажите `"monthly_count": 3` для трёх списаний **включая** первую дату. Можно задать от 1 до 120 платежей в пределах 3 650 дней. Без этого поля платёж разовый.
+- После 31 января платёж приходится на 28 или 29 февраля, затем на 31 марта. Смещение относительно UTC фиксировано. При переходе на летнее время укажите даты отдельно.
+- Предыдущие списания считаются учтёнными в текущем балансе. Прогноз охватывает только указанные платежи. До последнего списания продлите расписание. Если все даты активной серии прошли, программа сообщит об ошибке.
+- Для отменённого платежа укажите `"active": false`. Он исчезнет из отчёта и предупреждений. Суточный расход скорректируйте отдельно. Активные платежи принимают только поля name, due, price, monthly_count и active.
+
 ## Бюджеты облачных сервисов
 
 Для [DigitalOcean](https://docs.digitalocean.com/reference/api/reference/billing/) и [Linode](https://techdocs.akamai.com/linode-api/reference/get-account) доступен режим бюджета. Из вашего лимита в долларах вычитается оценка расходов от провайдера. **Остаток бюджета** может отличаться от баланса кошелька. Отрицательная сумма означает перерасход. Прогноз основан на заданной вами суточной ставке и не учитывает сброс периода.
@@ -91,7 +100,7 @@ python runway.py ../my.local.json --check 72 -o ../report.html
 python runway.py ../budgets.local.json
 ```
 
-[Скачать пример бюджетов без ключей](https://github.com/igorphilippov12/vps-runway/releases/download/v0.5.0/vps-runway-budgets.html).
+[Скачать пример бюджетов без ключей](https://github.com/igorphilippov12/vps-runway/releases/download/v0.6.0/vps-runway-budgets.html).
 
 ## Подключения по желанию
 

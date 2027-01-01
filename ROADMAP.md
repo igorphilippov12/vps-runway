@@ -15,7 +15,7 @@ The goal is to catch the first renewal a prepaid account cannot cover. A useful 
 
 ## Next decisions
 
-1. Support recurring monthly renewals. Define how to handle a charge on the 31st, leap years and time zones before implementing it.
+1. Bring the [CLI monthly schedule](examples/monthly.json) to the browser calculator with matching calendar tests.
 2. Evaluate the next read-only provider adapter. We need a public API reference, a fictional response and an explanation of how prepaid credit differs from invoiced usage.
 3. Compare projected depletion with real outcomes. Share only anonymized differences and synthetic inputs, never a private report.
 
