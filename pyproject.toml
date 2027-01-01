@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vps-runway"
+version = "0.5.0"
+description = "Forecast prepaid VPS balances, renewal gaps and transfer limits"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+keywords = ["vps", "hosting", "finops", "bandwidth", "forecast"]
+
+[project.urls]
+Homepage = "https://igorphilippov12.github.io/vps-runway/"
+Repository = "https://github.com/igorphilippov12/vps-runway"
+Issues = "https://github.com/igorphilippov12/vps-runway/issues"
+
+[project.scripts]
+vps-runway = "vps_runway:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["vps_runway"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"runway.py" = "vps_runway/runway.py"
+"alerts.py" = "vps_runway/alerts.py"
+"template.html" = "vps_runway/template.html"
+"demo.json" = "vps_runway/demo.json"
+
+[tool.hatch.build.targets.sdist]
+include = ["/vps_runway/*.py", "/runway.py", "/alerts.py", "/template.html", "/demo.json", "/LICENSE", "/README.md", "/pyproject.toml"]

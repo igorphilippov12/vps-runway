@@ -8,13 +8,24 @@
 
 **When will your next server renewal exceed your balance?** See the first funding gap for each hosting account, even when hourly charges and fixed renewals share one wallet.
 
-[**Download offline demo**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.4.0/vps-runway-demo.html) · [Русский](README.ru.md) · [Mobile preview](docs/en-mobile.png) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+[**Download offline demo**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.5.0/vps-runway-demo.html) · [Русский](README.ru.md) · [Mobile preview](docs/en-mobile.png) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
 
 ![VPS Runway dashboard showing three fictional accounts, a stepped balance forecast, upcoming renewals and traffic pools](docs/en.png)
 
+### Install with pip
+
+Use Python 3.10+ in an activated virtual environment. The wheel comes directly from GitHub Releases.
+
+```sh
+python -m pip install https://github.com/igorphilippov12/vps-runway/releases/download/v0.5.0/vps_runway-0.5.0-py3-none-any.whl
+vps-runway
+```
+
+Open `report.html` for the fictional demo. Use `vps-runway my.local.json` for your own data. [Roadmap and starter issues](ROADMAP.md).
+
 ### One-file CLI
 
-Download [vps-runway.pyz](https://github.com/igorphilippov12/vps-runway/releases/download/v0.4.0/vps-runway.pyz) and run it with Python 3.10+ in a folder where you can write files. The archive includes the HTML template and a fictional dataset. No external Python packages or account required.
+Download [vps-runway.pyz](https://github.com/igorphilippov12/vps-runway/releases/download/v0.5.0/vps-runway.pyz) and run it with Python 3.10+ in a folder where you can write files. The archive includes the HTML template and a fictional dataset. No external Python packages or account required.
 
 ```sh
 python vps-runway.pyz
@@ -85,7 +96,7 @@ Copy [examples/budgets.json](examples/budgets.json) outside this folder. Delete 
 python runway.py ../budgets.local.json
 ```
 
-[Download the offline budget example](https://github.com/igorphilippov12/vps-runway/releases/download/v0.4.0/vps-runway-budgets.html) to see both modes without credentials.
+[Download the offline budget example](https://github.com/igorphilippov12/vps-runway/releases/download/v0.5.0/vps-runway-budgets.html) to see both modes without credentials.
 
 ### Optional connections
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+- Install the CLI from a Python wheel with no runtime dependencies.
+- Estimate transfer overage and sustainable throughput in a bilingual browser calculator.
+- Watch a short walkthrough and find starter tasks in the roadmap.
+
 ## 0.4.0
 
 - Run reports and preview alerts from one portable Python archive.

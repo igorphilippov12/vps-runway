@@ -12,7 +12,10 @@ import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-from runway import UTC, NoRedirect, report
+if __package__:
+    from .runway import UTC, NoRedirect, report
+else:
+    from runway import UTC, NoRedirect, report
 
 
 def conditions(data, hours, percent):

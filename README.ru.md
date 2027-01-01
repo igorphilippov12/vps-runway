@@ -8,13 +8,24 @@
 
 **Когда на продление сервера впервые не хватит денег?** Прогноз по каждому хостингу с учётом суточного расхода и разовых платежей.
 
-[**Скачать демо без установки**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.4.0/vps-runway-demo.html) · [English](README.md) · [На телефоне](docs/ru-mobile.png) · [Как помочь](CONTRIBUTING.md) · [Лицензия MIT](LICENSE)
+[**Скачать демо без установки**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.5.0/vps-runway-demo.html) · [English](README.md) · [На телефоне](docs/ru-mobile.png) · [Как помочь](CONTRIBUTING.md) · [Лицензия MIT](LICENSE)
 
 ![Три вымышленных счёта, график баланса, сроки оплаты и трафик](docs/ru.png)
 
+## Установка через pip
+
+Для Python 3.10+ в активном виртуальном окружении. Пакет скачивается из релиза GitHub.
+
+```sh
+python -m pip install https://github.com/igorphilippov12/vps-runway/releases/download/v0.5.0/vps_runway-0.5.0-py3-none-any.whl
+vps-runway
+```
+
+Откройте `report.html` с вымышленными данными. Для своего файла используйте `vps-runway my.local.json`. [Планы и задачи для участников](ROADMAP.md).
+
 ## Запуск одним файлом
 
-Скачайте [vps-runway.pyz](https://github.com/igorphilippov12/vps-runway/releases/download/v0.4.0/vps-runway.pyz). Перейдите в папку загрузки и выполните команду с Python 3.10 или новее. Библиотеки и аккаунт не нужны.
+Скачайте [vps-runway.pyz](https://github.com/igorphilippov12/vps-runway/releases/download/v0.5.0/vps-runway.pyz). Перейдите в папку загрузки и выполните команду с Python 3.10 или новее. Библиотеки и аккаунт не нужны.
 
 ```sh
 python vps-runway.pyz
@@ -80,7 +91,7 @@ python runway.py ../my.local.json --check 72 -o ../report.html
 python runway.py ../budgets.local.json
 ```
 
-[Скачать пример бюджетов без ключей](https://github.com/igorphilippov12/vps-runway/releases/download/v0.4.0/vps-runway-budgets.html).
+[Скачать пример бюджетов без ключей](https://github.com/igorphilippov12/vps-runway/releases/download/v0.5.0/vps-runway-budgets.html).
 
 ## Подключения по желанию
 
