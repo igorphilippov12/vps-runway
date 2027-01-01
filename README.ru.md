@@ -2,6 +2,8 @@
 
 # VPS Runway
 
+[**Открыть калькулятор**](https://igorphilippov12.github.io/vps-runway/) · [**Демо хостингов**](https://igorphilippov12.github.io/vps-runway/demo.html) · [**Демо бюджетов**](https://igorphilippov12.github.io/vps-runway/budgets.html)
+
 **Когда на продление сервера впервые не хватит денег?** Прогноз по каждому хостингу с учётом суточного расхода и разовых платежей.
 
 [**Скачать демо без установки**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.2.0/vps-runway-demo.html) · [English](README.md) · [На телефоне](docs/ru-mobile.png) · [Как помочь](CONTRIBUTING.md) · [Лицензия MIT](LICENSE)

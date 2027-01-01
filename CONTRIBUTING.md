@@ -15,3 +15,10 @@ Do not upload real reports, screenshots of customer dashboards, access keys, env
 - Keep the standard-library-only demo and explicit opt-in for messaging.
 - Show shared traffic pools once. Document units and rounding for any new adapter.
 - Explain assumptions and error behavior in both guides.
+
+
+## Website checks
+
+Run `python build_demo.py` from the repository root to regenerate the two demo dashboards from fictional fixtures. Never use your own report as a public demo. Files under `docs/` are published through GitHub Pages.
+
+The calculator takes whole-hour renewal offsets and up to two decimal places. With Node installed, `python -m unittest -v` also compares browser and CLI forecasts for 506 deterministic cases. Test the English and Russian interfaces with a narrow viewport before publishing a UI change.
