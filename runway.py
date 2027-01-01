@@ -6,6 +6,7 @@ import re
 import sys
 import tempfile
 import urllib.request
+import zipimport
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation, ROUND_FLOOR
 from pathlib import Path
@@ -161,9 +162,15 @@ def report(config, now, demo=False):
     return dict(accounts=accounts, timestamp=int(now.timestamp()), demo=demo)
 
 
+def bundled(name):
+    if isinstance(__loader__, zipimport.zipimporter):
+        return __loader__.get_data(name).decode('utf-8-sig')
+    return (HERE / name).read_text('utf-8-sig')
+
+
 def render(data):
     payload = json.dumps(data, ensure_ascii=True, allow_nan=False).replace('<', r'\u003c')
-    return (HERE / 'template.html').read_text('utf8').replace('__REPORT__', payload)
+    return bundled('template.html').replace('__REPORT__', payload)
 
 
 def main():
@@ -179,7 +186,8 @@ def main():
     try:
         demo = args.config is None
         now = datetime.now(UTC).replace(microsecond=0)
-        config = json.loads(src.read_text('utf-8-sig'), parse_float=Decimal)
+        raw = bundled('demo.json') if demo else src.read_text('utf-8-sig')
+        config = json.loads(raw, parse_float=Decimal)
         data = report(config, now, demo)
         if args.json:
             print(json.dumps(data, allow_nan=False))

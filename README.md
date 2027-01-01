@@ -6,11 +6,21 @@
 
 **When will your next server renewal exceed your balance?** See the first funding gap for each hosting account, even when hourly charges and fixed renewals share one wallet.
 
-[**Download offline demo**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.3.0/vps-runway-demo.html) · [Русский](README.ru.md) · [Mobile preview](docs/en-mobile.png) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+[**Download offline demo**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.4.0/vps-runway-demo.html) · [Русский](README.ru.md) · [Mobile preview](docs/en-mobile.png) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
 
 ![VPS Runway dashboard showing three fictional accounts, a stepped balance forecast, upcoming renewals and traffic pools](docs/en.png)
 
-### Try it in 30 seconds
+### One-file CLI
+
+Download [vps-runway.pyz](https://github.com/igorphilippov12/vps-runway/releases/download/v0.4.0/vps-runway.pyz) and run it with Python 3.10+ in a folder where you can write files. The archive includes the HTML template and a fictional dataset. No external Python packages or account required.
+
+```sh
+python vps-runway.pyz
+```
+
+Open `report.html`. With your own JSON file, use `python vps-runway.pyz my.local.json`. To preview alerts, use `python vps-runway.pyz alerts my.local.json`. To build the file yourself from source, run `python build_app.py`.
+
+### Run from source
 
 Download the source, unpack it and run this from the project directory with Python 3.10 or later.
 
@@ -73,7 +83,7 @@ Copy [examples/budgets.json](examples/budgets.json) outside this folder. Delete 
 python runway.py ../budgets.local.json
 ```
 
-[Download the offline budget example](https://github.com/igorphilippov12/vps-runway/releases/download/v0.3.0/vps-runway-budgets.html) to see both modes without credentials.
+[Download the offline budget example](https://github.com/igorphilippov12/vps-runway/releases/download/v0.4.0/vps-runway-budgets.html) to see both modes without credentials.
 
 ### Optional connections
 

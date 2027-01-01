@@ -2,15 +2,25 @@
 
 # VPS Runway
 
-[**Открыть калькулятор**](https://igorphilippov12.github.io/vps-runway/) · [**Демо хостингов**](https://igorphilippov12.github.io/vps-runway/demo.html) · [**Демо бюджетов**](https://igorphilippov12.github.io/vps-runway/budgets.html)
+[**Открыть калькулятор**](https://igorphilippov12.github.io/vps-runway/ru.html) · [**Демо хостингов**](https://igorphilippov12.github.io/vps-runway/demo.html) · [**Демо бюджетов**](https://igorphilippov12.github.io/vps-runway/budgets.html)
 
 **Когда на продление сервера впервые не хватит денег?** Прогноз по каждому хостингу с учётом суточного расхода и разовых платежей.
 
-[**Скачать демо без установки**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.3.0/vps-runway-demo.html) · [English](README.md) · [На телефоне](docs/ru-mobile.png) · [Как помочь](CONTRIBUTING.md) · [Лицензия MIT](LICENSE)
+[**Скачать демо без установки**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.4.0/vps-runway-demo.html) · [English](README.md) · [На телефоне](docs/ru-mobile.png) · [Как помочь](CONTRIBUTING.md) · [Лицензия MIT](LICENSE)
 
 ![Три вымышленных счёта, график баланса, сроки оплаты и трафик](docs/ru.png)
 
-## Первый запуск
+## Запуск одним файлом
+
+Скачайте [vps-runway.pyz](https://github.com/igorphilippov12/vps-runway/releases/download/v0.4.0/vps-runway.pyz). Перейдите в папку загрузки и выполните команду с Python 3.10 или новее. Библиотеки и аккаунт не нужны.
+
+```sh
+python vps-runway.pyz
+```
+
+Откройте `report.html`. Для своего JSON используйте `python vps-runway.pyz my.local.json`. Для просмотра предупреждений без отправки выполните `python vps-runway.pyz alerts my.local.json`. Файл можно собрать из исходников командой `python build_app.py`.
+
+## Запуск из исходников
 
 Скачайте архив проекта, распакуйте и откройте терминал в папке проекта. Нужен Python 3.10 или новее. Для демо достаточно одной команды.
 
@@ -68,7 +78,7 @@ python runway.py ../my.local.json --check 72 -o ../report.html
 python runway.py ../budgets.local.json
 ```
 
-[Скачать пример бюджетов без ключей](https://github.com/igorphilippov12/vps-runway/releases/download/v0.3.0/vps-runway-budgets.html).
+[Скачать пример бюджетов без ключей](https://github.com/igorphilippov12/vps-runway/releases/download/v0.4.0/vps-runway-budgets.html).
 
 ## Подключения по желанию
 

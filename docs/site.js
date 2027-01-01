@@ -1,6 +1,6 @@
 'use strict'
 const $ = id => document.getElementById(id)
-let ru = navigator.language.startsWith('ru')
+let ru = document.documentElement.lang==='ru'
 const t = (en, rs) => ru ? rs : en
 const fmt = n => n.toLocaleString(t('en-US','ru-RU'), {minimumFractionDigits:2,maximumFractionDigits:2})
 const day = 86400, horizon = 14 * day
@@ -75,12 +75,37 @@ function translate(){
     el.textContent=t(el.dataset.en,el.dataset.ru)
   })
   $('lang').textContent=t('RU','EN')
+  $('lang').href=t('ru.html','./')
+  $('lang').hreflang=t('ru','en')
+  document.title=t('VPS Runway · Hosting cost calculator','VPS Runway · Калькулятор расходов на VPS')
+  $('shared').textContent=''
   $('guide').href='https://github.com/igorphilippov12/vps-runway'+t('#readme','/blob/main/README.ru.md')
   labels()
   calculate()
 }
 $('add').onclick=()=>{add('24','0');$('items').lastElementChild.firstChild.select()}
-$('lang').onclick=()=>{ru=!ru;translate()}
+$('lang').onclick=e=>{
+  e.preventDefault()
+  ru=!ru
+  translate()
+  if(location.protocol.startsWith('http')){
+    history.replaceState(null,'',t('./','ru.html')+location.hash)
+  }
+}
+$('try').onclick=()=>{
+  reset()
+  $('items').lastElementChild.children[1].value='15.00'
+  calculate()
+}
+$('share').onclick=async()=>{
+  const link='https://igorphilippov12.github.io/vps-runway/'+t('','ru.html')+'#example'
+  try{
+    await navigator.clipboard.writeText(link)
+    $('shared').textContent=t('Link copied. Your inputs are private.','Ссылка скопирована без ваших данных.')
+  }catch{
+    $('shared').textContent=link
+  }
+}
 $('reset').onclick=reset
 $('calculator').oninput=calculate
 reset()

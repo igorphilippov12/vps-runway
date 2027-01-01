@@ -60,3 +60,20 @@ footer{padding:20px 0 28px;border-top:1px solid var(--line);font-size:13px;color
  .heading{gap:8px}h2{font-size:19px}h3{font-size:15px}button{padding:8px;font-size:13px}.renewals{gap:7px;grid-template-columns:1fr 1fr 32px}
  .more{gap:20px}footer{flex-wrap:wrap}.label{font-size:11px}
 }
+
+#lang{padding:7px 10px}
+#example,.dev{margin:28px 0;padding:26px;border:1px solid var(--line);border-radius:20px;background:#0d1924}
+#example h2,.dev h2{margin:8px 0}
+#example>p,.dev p{max-width:760px}
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px}
+.steps li{border-top:2px solid #2a715f;padding-top:12px}
+.steps strong{color:var(--green)}
+.steps li:last-child{border-color:#a27840}
+.steps li:last-child strong{color:#ffc584}
+.steps p{font-size:14px;margin-top:6px}
+#shared{display:block;overflow-wrap:anywhere}
+#share{padding:12px 16px}
+#calculator,#example{scroll-margin:16px}
+@media(max-width:760px){.steps{grid-template-columns:1fr}#example,.dev{padding:17px}#lang{padding:6px 8px}}
+
+.dev pre{background:#071019;border-radius:10px;padding:14px;overflow:auto;color:var(--green)}

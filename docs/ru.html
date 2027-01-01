@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Рассчитайте, на сколько хватит баланса с учётом оплаты серверов и суточных расходов. Бесплатно, без регистрации и API-ключей.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<!-- begin discovery -->
+<link rel="canonical" href="https://igorphilippov12.github.io/vps-runway/ru.html">
+<link rel="alternate" hreflang="en" href="https://igorphilippov12.github.io/vps-runway/">
+<link rel="alternate" hreflang="ru" href="https://igorphilippov12.github.io/vps-runway/ru.html">
+<link rel="alternate" hreflang="x-default" href="https://igorphilippov12.github.io/vps-runway/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="VPS Runway">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:url" content="https://igorphilippov12.github.io/vps-runway/ru.html">
+<meta property="og:title" content="VPS Runway · Калькулятор расходов на VPS">
+<meta property="og:description" content="Рассчитайте, на сколько хватит баланса с учётом оплаты серверов и суточных расходов. Бесплатно, без регистрации и API-ключей.">
+<meta property="og:image" content="https://igorphilippov12.github.io/vps-runway/preview-ru.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="VPS Runway · Калькулятор расходов на VPS">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://igorphilippov12.github.io/vps-runway/preview-ru.png">
+<meta name="twitter:title" content="VPS Runway · Калькулятор расходов на VPS">
+<meta name="twitter:description" content="Рассчитайте, на сколько хватит баланса с учётом оплаты серверов и суточных расходов. Бесплатно, без регистрации и API-ключей.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "VPS Runway", "url": "https://igorphilippov12.github.io/vps-runway/ru.html", "description": "Рассчитайте, на сколько хватит баланса с учётом оплаты серверов и суточных расходов. Бесплатно, без регистрации и API-ключей.", "inLanguage": "ru", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Any", "isAccessibleForFree": true, "image": "https://igorphilippov12.github.io/vps-runway/preview-ru.png", "license": "https://github.com/igorphilippov12/vps-runway/blob/main/LICENSE", "sameAs": "https://github.com/igorphilippov12/vps-runway"}</script>
+<!-- end discovery -->
+<meta name="theme-color" content="#070f18">
+<link rel="icon" href="logo.svg">
+<title>VPS Runway · Калькулятор расходов на VPS</title>
+<link rel="stylesheet" href="site.css">
+<script src="forecast.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="./"><img src="logo.svg" width="32" height="32" alt="">VPS <em>Runway</em></a>
+<a class="wide" href="#example" data-en="Example" data-ru="Пример">Пример</a>
+<a class="wide" href="#calculator" data-en="Calculator" data-ru="Калькулятор">Калькулятор</a>
+<a href="https://github.com/igorphilippov12/vps-runway">GitHub ↗</a>
+<a id="lang" class="button" hreflang="en" href="./">EN</a>
+</nav></header>
+<main>
+<section class="hero">
+<div class="art"></div>
+<div class="intro">
+<div class="label">OPEN SOURCE &nbsp; / &nbsp; MIT</div>
+<h1 data-en="How long will your balance last?" data-ru="На сколько хватит баланса?">На сколько хватит баланса?</h1>
+<p data-en="Combine daily costs with server renewals to find the first payment your balance won&#x27;t cover." data-ru="Учтите ежедневные расходы и продления серверов. Узнайте, на какой платёж впервые не хватит денег.">Учтите ежедневные расходы и продления серверов. Узнайте, на какой платёж впервые не хватит денег.</p>
+<div class="actions"><a class="button primary" href="demo.html" data-en="Open live demo →" data-ru="Открыть демо →">Открыть демо →</a>
+<a class="button" href="https://github.com/igorphilippov12/vps-runway/releases/download/v0.4.0/vps-runway.pyz" data-en="Download .pyz ↓" data-ru="Скачать .pyz ↓">Скачать .pyz ↓</a></div>
+</div>
+</section>
+<section id="calculator">
+<div class="heading"><h2 data-en="Try your own numbers" data-ru="Проверьте свой сценарий">Проверьте свой сценарий</h2><button id="reset" type="button" data-en="Reset example" data-ru="Вернуть пример">Вернуть пример</button></div>
+<div class="workspace">
+<div class="inputs">
+<div class="pair">
+<label><span data-en="Balance" data-ru="Баланс">Баланс</span><input id="cash" inputmode="decimal" maxlength="12" value="42.80" autocomplete="off"></label>
+<label><span data-en="Daily spend" data-ru="В сутки">В сутки</span><input id="daily" inputmode="decimal" maxlength="12" value="2.40" autocomplete="off"></label>
+</div>
+<div class="heading"><h3 data-en="One-off renewals" data-ru="Разовые продления">Разовые продления</h3><button id="add" type="button" data-en="+ Add" data-ru="+ Добавить">+ Добавить</button></div>
+<div class="renewals"><span data-en="Hours from now" data-ru="Через сколько часов">Через сколько часов</span><span data-en="Amount" data-ru="Сумма">Сумма</span></div>
+<div id="items"></div>
+<small data-en="Use one currency throughout. Calculations run locally. Your numbers stay in this browser." data-ru="Все суммы в одной валюте. Расчёт выполняется в браузере. Введённые числа не отправляются на сервер.">Все суммы в одной валюте. Расчёт выполняется в браузере. Введённые числа не отправляются на сервер.</small>
+</div>
+<div class="forecast" aria-live="polite">
+<div class="label" data-en="FIRST FUNDING GAP" data-ru="ПЕРВЫЙ ДЕФИЦИТ">ПЕРВЫЙ ДЕФИЦИТ</div>
+<div id="duration"></div>
+<div id="reason"></div>
+<div id="plot"></div>
+<div class="axis"><span data-en="Now" data-ru="Сейчас">Сейчас</span><span data-en="7 days" data-ru="7 дней">7 дней</span><span data-en="14 days" data-ru="14 дней">14 дней</span></div>
+<p id="explain"></p>
+</div>
+</div>
+</section>
+<section id="example">
+<div class="label" data-en="WORKED EXAMPLE" data-ru="ПРИМЕР РАСЧЁТА">ПРИМЕР РАСЧЁТА</div>
+<h2 data-en="Why does a balance for 18 days last less than five?" data-ru="Почему вместо 18 дней осталось меньше пяти?">Почему вместо 18 дней осталось меньше пяти?</h2>
+<p data-en="With €42.80 in the account and a daily rate of €2.40, you have 17 days and 20 hours of credit. Two servers also renew from the same wallet." data-ru="На счёте 42,80 €. При расходе 2,40 € в сутки этого хватило бы на 17 дней и 20 часов. Два сервера оплачиваются отдельно из того же кошелька.">На счёте 42,80 €. При расходе 2,40 € в сутки этого хватило бы на 17 дней и 20 часов. Два сервера оплачиваются отдельно из того же кошелька.</p>
+<ol class="steps">
+<li><strong data-en="After 42 hours" data-ru="Через 42 часа">Через 42 часа</strong><p data-en="Usage costs €4.20. The first €14 renewal leaves €24.60." data-ru="Потрачено 4,20 €. После продления за 14 € останется 24,60 €.">Потрачено 4,20 €. После продления за 14 € останется 24,60 €.</p></li>
+<li><strong data-en="After 112 hours" data-ru="Через 112 часов">Через 112 часов</strong><p data-en="Another 70 hours cost €7. The next renewal costs €21, but only €17.60 remains." data-ru="За следующие 70 часов уйдёт ещё 7 €. На счёте 17,60 €, а второй платёж составит 21 €.">За следующие 70 часов уйдёт ещё 7 €. На счёте 17,60 €, а второй платёж составит 21 €.</p></li>
+<li><strong data-en="€3.40 short" data-ru="Не хватает 3,40 €">Не хватает 3,40 €</strong><p data-en="At this rate the first funding gap arrives in 4 days and 16 hours." data-ru="При таком расходе первый дефицит наступит через 4 дня и 16 часов.">При таком расходе первый дефицит наступит через 4 дня и 16 часов.</p></li>
+</ol>
+<div class="actions"><a class="button" href="#calculator" id="try" data-en="Try a €15 renewal ↑" data-ru="Сравнить с платежом 15 € ↑">Сравнить с платежом 15 € ↑</a>
+<button id="share" type="button" data-en="Copy example link" data-ru="Скопировать ссылку на пример">Скопировать ссылку на пример</button></div>
+<small id="shared" role="status"></small>
+</section>
+<section class="dev">
+<h2 data-en="One file for Python 3.10+" data-ru="Один файл для Python 3.10+">Один файл для Python 3.10+</h2>
+<p data-en="Download the .pyz file and run the command in your downloads folder. Open the resulting report.html for an offline example." data-ru="Скачайте файл .pyz и выполните команду в папке загрузки. Откройте созданный report.html для просмотра примера без интернета.">Скачайте файл .pyz и выполните команду в папке загрузки. Откройте созданный report.html для просмотра примера без интернета.</p>
+<pre><code>python vps-runway.pyz</code></pre>
+<a href="https://github.com/igorphilippov12/vps-runway/releases/latest" data-en="All release files ↗" data-ru="Все файлы релиза ↗">Все файлы релиза ↗</a>
+</section>
+<section class="more">
+<article><h3 data-en="Offline dashboard" data-ru="Офлайн-отчёт">Офлайн-отчёт</h3><p data-en="Turn JSON into an HTML report with Python 3.10+. Open the file on desktop or mobile." data-ru="Создайте HTML-файл из JSON с помощью Python 3.10+. Откройте его на компьютере или телефоне.">Создайте HTML-файл из JSON с помощью Python 3.10+. Откройте его на компьютере или телефоне.</p><a id="guide" href="https://github.com/igorphilippov12/vps-runway/blob/main/README.ru.md" data-en="Quick start →" data-ru="Инструкция →">Инструкция →</a></article>
+<article><h3 data-en="Three cloud providers" data-ru="Три облачных сервиса">Три облачных сервиса</h3><p data-en="Use the CLI for Timeweb balances and DigitalOcean or Linode budgets. This site never asks for keys." data-ru="В CLI можно читать баланс Timeweb и следить за бюджетом DigitalOcean и Linode. На сайте ключи не нужны.">В CLI можно читать баланс Timeweb и следить за бюджетом DigitalOcean и Linode. На сайте ключи не нужны.</p><a href="budgets.html" data-en="Budget demo →" data-ru="Пример бюджетов →">Пример бюджетов →</a></article>
+<article><h3 data-en="Test the forecast" data-ru="Проверьте расчёт">Проверьте расчёт</h3><p data-en="Unexpected result? Share a small example with fictional numbers. Keep keys and account details private." data-ru="Если результат удивил, опишите пример с вымышленными числами. Не присылайте ключи и данные аккаунтов.">Если результат удивил, опишите пример с вымышленными числами. Не присылайте ключи и данные аккаунтов.</p><a href="https://github.com/igorphilippov12/vps-runway/issues/new?template=feedback.md" data-en="Give feedback ↗" data-ru="Оставить отзыв ↗">Оставить отзыв ↗</a></article>
+</section>
+<section class="dev">
+<h2 data-en="For developers" data-ru="Для разработчиков">Для разработчиков</h2>
+<p data-en="Compare the browser forecast against Python across 506 scenarios. Help test rounding, time zones or bandwidth accounting." data-ru="Сравните прогноз в браузере с Python. В проекте есть 506 проверочных сценариев. Помогите проверить округление, часовые пояса или расчёт трафика.">Сравните прогноз в браузере с Python. В проекте есть 506 проверочных сценариев. Помогите проверить округление, часовые пояса или расчёт трафика.</p>
+<div class="actions"><a class="button" href="https://github.com/igorphilippov12/vps-runway/blob/main/CONTRIBUTING.md" data-en="Contribute →" data-ru="Как помочь →">Как помочь →</a><a href="https://github.com/igorphilippov12/vps-runway/blob/main/test_web.py" data-en="Read the tests ↗" data-ru="Посмотреть тесты ↗">Посмотреть тесты ↗</a></div>
+</section>
+</main>
+<footer><span>VPS Runway</span><span data-en="Estimates only. No payments are made." data-ru="Прогноз приблизительный. Платежи не выполняются.">Прогноз приблизительный. Платежи не выполняются.</span></footer>
+</body></html>

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0
+
+- Run reports and preview alerts from one portable Python archive.
+- Add a dedicated Russian landing page, bilingual link previews and a worked example.
+- Compare a pair of renewal amounts in the browser without sharing personal inputs.
+
 ## 0.3.0
 
 - Add opt-in SQLite state to Telegram checks with separate funding and traffic escalation, quiet recovery and optional reminders.
