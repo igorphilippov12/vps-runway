@@ -16,7 +16,8 @@ def warnings(data, hours, percent):
     for a in data['accounts']:
         if a['stop'] is not None and a['stop'] <= hours * 3600:
             end = datetime.fromtimestamp(data['timestamp'] + a['stop'], UTC)
-            yield f"{a['name']} · funding risk by {end:%Y-%m-%d %H:%M} UTC"
+            event = 'budget limit' if 'budget_usd' in a else 'funding risk'
+            yield f"{a['name']} · {event} by {end:%Y-%m-%d %H:%M} UTC"
         for pool in a['traffic']:
             used = 100 * pool['used'] / pool['limit']
             if used >= percent:

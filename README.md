@@ -1,8 +1,10 @@
+![VPS Runway](docs/cover.png)
+
 # VPS Runway
 
 **When will your next server renewal exceed your balance?** See the first funding gap for each hosting account, even when hourly charges and fixed renewals share one wallet.
 
-[**Download offline demo**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.1.0/vps-runway-demo.html) · [Русский](README.ru.md) · [Mobile preview](docs/en-mobile.png) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+[**Download offline demo**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.2.0/vps-runway-demo.html) · [Русский](README.ru.md) · [Mobile preview](docs/en-mobile.png) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
 
 ![VPS Runway dashboard showing three fictional accounts, a stepped balance forecast, upcoming renewals and traffic pools](docs/en.png)
 
@@ -53,6 +55,23 @@ python runway.py ../my.local.json --check 72 -o ../report.html
 Use a unique account name, a three-letter currency code and decimal strings for money. Set daily to zero for fixed renewals only. Charges are one-time events within the next ten years, with explicit time zones. Enter each renewal once. Remove paid charges and refresh manual balances before rerunning. The browser shows dates in local time. Reports are snapshots. The chart spans 14 days while the calculation includes later scheduled charges. Times are estimates rounded down to whole seconds. A zero balance with no further costs has no projected shortfall.
 
 **Exit codes** · 0 success · 1 invalid data or provider failure · 2 funding risk within the requested hours or invalid CLI syntax. A failed refresh can leave an older report on disk. Check its timestamp.
+
+### Cloud budgets
+
+[DigitalOcean](https://docs.digitalocean.com/reference/api/reference/billing/) and [Linode](https://techdocs.akamai.com/linode-api/reference/get-account) expose usage estimates. **Budget left** is your own USD limit minus the reported usage. It is not prepaid credit. A negative number indicates an overrun. Set a positive daily estimate in USD to project when the remaining budget would run out at a constant rate. This projection ignores future billing resets, taxes and changes in usage.
+
+| Source | Environment variable | Usage deducted from budget |
+| --- | --- | --- |
+| digitalocean | `DIGITALOCEAN_TOKEN` | `month_to_date_usage` from the account balance endpoint |
+| linode | `LINODE_TOKEN` | `balance_uninvoiced` excluding transfer fees |
+
+Copy [examples/budgets.json](examples/budgets.json) outside this folder. Delete unused accounts. Change `budget_usd` and `daily` to your own estimates. Set the corresponding read-only provider credentials in your environment. The Linode account endpoint returns contact details as well. The report keeps only the usage amount from that response. Both adapters have been tested with simulated responses.
+
+```sh
+python runway.py ../budgets.local.json
+```
+
+[Download the offline budget example](https://github.com/igorphilippov12/vps-runway/releases/download/v0.2.0/vps-runway-budgets.html) to see both modes without credentials.
 
 ### Optional connections
 

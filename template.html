@@ -64,12 +64,17 @@ function graph(a){
   labels+='<text x="'+p+'" y="179" fill="#9eafc5" font-size="'+(mobile?23:13)+'" text-anchor="'+(d===0?'start':d===14?'end':'middle')+'">'+(d?'+'+d+t('d',' дн.'):t('Now','Сейчас'))+'</text>'
  }
  const hit=a.stop!==null&&a.stop<=m
- $('graph').innerHTML='<div class="between"><b>'+t('Balance forecast','Прогноз баланса')+'</b><small>'+esc(a.currency)+' · '+t('14 days','14 дней')+'</small></div>'+
+ $('graph').innerHTML='<div class="between"><b>'+(a.budget_usd?t('Budget remaining','Остаток бюджета'):t('Balance forecast','Прогноз баланса'))+'</b><small>'+esc(a.currency)+' · '+t('14 days','14 дней')+'</small></div>'+
  '<svg role="img" aria-label="'+t('Projected balance over 14 days','Прогноз остатка за 14 дней')+'" viewBox="0 0 660 190"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#58e5be" stop-opacity=".32"/><stop offset="1" stop-color="#58e5be" stop-opacity=".02"/></linearGradient></defs>'+
  [23,65,107,148].map(v=>'<path d="M10 '+v+'H650" stroke="#304050" stroke-dasharray="4 5"/>').join('')+
  '<path d="'+path+' L'+end+' 148 H10 Z" fill="url(#fade)"/><path d="'+path+'" stroke="#58e5be" stroke-width="3" stroke-linejoin="round" fill="none"/>'+
  (hit?'<path d="M'+end+' 13V148" stroke="#ffbf74" stroke-dasharray="4 5"/>':'')+
  '<circle cx="'+end+'" cy="'+y(last[1])+'" r="5" fill="'+(hit?'#ffbf74':'#58e5be')+'"/>'+labels+'</svg>'
+}
+function budgetNote(a){
+ const text=t('Estimated usage ','Оценка расходов ')+money(a,a.usage_usd)+t(' of ',' из ')+money(a,a.budget_usd)+'. '
+ const warning=a.source==='linode'?t('Transfer fees excluded. ','Без платы за трафик. '):''
+ return text+warning+t('Uses your daily estimate. No cycle reset assumed.','По вашей ставке за сутки. Сброс периода не учтён.')
 }
 function select(i){
  selected=i
@@ -77,8 +82,8 @@ function select(i){
  const a=data.accounts[i]
  const when=a.stop===null?t('Known charges covered','Известные платежи покрыты'):a.stop>315360000?t('Over 10 years','Больше 10 лет'):date(a.stop,true)
  const next=a.charges.filter(c=>c.seconds===a.stop)
- $('summary').innerHTML='<div class="kicker">'+esc(a.name)+' · '+t('Runway','Запас средств')+'</div><div id="duration" class="'+color(a)+'">'+esc(span(a.stop))+'</div><div>'+when+'</div><p id="notice">'+
- (next.length?t('Check funding before ','Проверьте баланс перед оплатой ')+esc(next.map(c=>c.name).join(', '))+'.':t('Based on the current daily rate and listed charges.','Расчёт по текущему тарифу и указанным платежам.'))+'</p>'
+ $('summary').innerHTML='<div class="kicker">'+esc(a.name)+' · '+(a.budget_usd?t('Until limit','До лимита'):t('Runway','Запас средств'))+'</div><div id="duration" class="'+color(a)+'">'+esc(span(a.stop))+'</div><div>'+when+'</div><p id="notice">'+
+ (a.budget_usd?budgetNote(a):next.length?t('Check funding before ','Проверьте баланс перед оплатой ')+esc(next.map(c=>c.name).join(', '))+'.':t('Based on the current daily rate and listed charges.','Расчёт по текущему тарифу и указанным платежам.'))+'</p>'
  graph(a)
 }
 function render(){
@@ -87,7 +92,7 @@ function render(){
  $('tag').textContent=data.demo?t('Demo data','Пример'):t('Snapshot','Снимок')
  $('heading').textContent=t('Hosting overview','Обзор хостингов')
  $('stamp').textContent=t('As of ','Снимок на ')+date(0,true)+' · '+Intl.DateTimeFormat().resolvedOptions().timeZone
- $('cards').innerHTML=data.accounts.map(a=>'<button class="card"><span class="between"><span class="line"><span class="symbol">'+esc(Array.from(a.name)[0])+'</span><b>'+esc(a.name)+'</b></span><span class="chip '+(color(a)==='warn'?'alert':'')+'">'+esc(span(a.stop))+'</span></span><strong>'+money(a,a.balance)+'</strong><span class="between"><small>'+money(a,a.daily)+t(' / day',' в сутки')+'</small><small>'+(a.source==='timeweb'?'API':t('Manual','Вручную'))+'</small></span></button>').join('')
+ $('cards').innerHTML=data.accounts.map(a=>'<button class="card"><span class="between"><span class="line"><span class="symbol">'+esc(Array.from(a.name)[0])+'</span><b>'+esc(a.name)+'</b></span><span class="chip '+(color(a)==='warn'?'alert':'')+'">'+esc(span(a.stop))+'</span></span><strong>'+money(a,a.balance)+'</strong><span class="between"><small>'+money(a,a.daily)+t(' / day',' в сутки')+'</small><small>'+(a.budget_usd?t('Budget left','Остаток бюджета'):a.source==='timeweb'?'API':t('Manual','Вручную'))+'</small></span></button>').join('')
  document.querySelectorAll('.card').forEach((el,i)=>el.onclick=()=>select(i))
  const list=data.accounts.flatMap(a=>a.charges.map(c=>({a,c}))).sort((x,y)=>x.c.seconds-y.c.seconds)
  $('charges').innerHTML='<h2>'+t('Upcoming charges','Предстоящие платежи')+'</h2>'+(list.map(({a,c})=>'<div class="row between"><div><b>'+esc(c.name)+'</b><small>'+esc(a.name)+'</small></div><div class="right"><b class="'+(a.stop!==null&&a.stop<=c.seconds?'warn':'')+'">'+money(a,c.price)+'</b><small>'+date(c.seconds)+'</small></div></div>').join('')||'<small>'+t('No charges listed','Платежи не указаны')+'</small>')

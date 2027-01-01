@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0
+
+- Forecast a user-defined USD budget from DigitalOcean usage or Linode's estimated invoice.
+- Separate budget warnings from prepaid balance alerts.
+- Add a bilingual offline budget example and seven tests with simulated responses.
+
 ## 0.1.0
 
 - Forecast the first funding gap across independent wallets with continuous spend and timed charges.

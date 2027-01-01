@@ -74,27 +74,53 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
-def timeweb():
-    token = os.environ.get('TIMEWEB_TOKEN', '').strip()
+# Fixed origins prevent configuration files from redirecting tokens to arbitrary hosts.
+PROVIDERS = {
+    'timeweb': ('TIMEWEB_TOKEN', 'https://api.timeweb.cloud/api/v1/account/finances'),
+    'digitalocean': ('DIGITALOCEAN_TOKEN', 'https://api.digitalocean.com/v2/customers/my/balance'),
+    'linode': ('LINODE_TOKEN', 'https://api.linode.com/v4/account'),
+}
+
+
+def provider_config(config):
+    source = config['source']
+    env, url = PROVIDERS[source]
+    keys = {'name', 'source'}
+    if source != 'timeweb':
+        keys.update({'budget_usd', 'daily'})
+    if set(config) != keys:
+        raise ValueError(f"{source} requires exactly {', '.join(sorted(keys))}")
+    if source != 'timeweb':
+        budget = amount(config['budget_usd'])
+        daily = amount(config['daily'])
+        if budget <= 0 or daily <= 0:
+            raise ValueError("Budget and daily estimate must be positive")
+    token = os.environ.get(env, '').strip()
     if not token:
-        raise ValueError("Missing TIMEWEB_TOKEN")
-    req = urllib.request.Request('https://api.timeweb.cloud/api/v1/account/finances',
-                                 headers={'Authorization': 'Bearer ' + token})
+        raise ValueError(f"Missing {env}")
     try:
+        req = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + token})
         with urllib.request.build_opener(NoRedirect()).open(req, timeout=12) as res:
-            data = json.load(res, parse_float=Decimal)['finances']
-        return dict(balance=data['balance'], currency=data['currency'],
-                    daily=amount(data['hourly_cost']) * 24)
+            data = json.load(res, parse_float=Decimal)
+        if source == 'timeweb':
+            info = data['finances']
+            return dict(balance=info['balance'], currency=info['currency'],
+                        daily=amount(info['hourly_cost']) * 24)
+        field = 'month_to_date_usage' if source == 'digitalocean' else 'balance_uninvoiced'
+        used = amount(data[field])
+        return dict(balance=budget-used, currency='USD', daily=daily,
+                    budget=float(budget), used=float(used))
     except Exception:
-        raise ValueError("Could not read Timeweb finances. Check access and response format.") from None
+        raise ValueError(f"Could not read {source} finances. Check access and response format.") from None
 
 
 def account(config, now, demo=False):
     source = config.get('source', 'manual')
-    if source == 'timeweb' and not demo:
-        if set(config) - {'name','source'}:
-            raise ValueError("Timeweb accepts only name and source")
-        config = {**config, **timeweb()}
+    budget_fields = {}
+    if source in PROVIDERS and not demo:
+        config = {**config, **provider_config(config)}
+        if source != 'timeweb':
+            budget_fields = dict(budget_usd=config['budget'], usage_usd=config['used'])
     elif source != 'manual':
         raise ValueError("Unknown source")
     currency = config['currency'].upper()
@@ -124,7 +150,7 @@ def account(config, now, demo=False):
         traffic.append(dict(name=label(obj['name']), limit=float(limit), used=float(used)))
     return dict(name=label(config['name']), source=source, balance=float(balance),
                 daily=float(daily), currency=currency, charges=events, traffic=traffic,
-                stop=stop, curve=curve)
+                stop=stop, curve=curve, **budget_fields)
 
 
 def report(config, now, demo=False):

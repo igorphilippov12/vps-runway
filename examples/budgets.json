@@ -1,0 +1,6 @@
+{
+  "accounts": [
+    {"name": "DigitalOcean", "source": "digitalocean", "budget_usd": "75", "daily": "3.25"},
+    {"name": "Linode", "source": "linode", "budget_usd": "120", "daily": "4.50"}
+  ]
+}
