@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>VPS Runway</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1018;color:#edf2fa;font:15px/1.45 'Segoe UI',Arial,sans-serif;font-variant-numeric:tabular-nums;--line:#253142;--low:#9eafc5;--mint:#58e5be;--gold:#ffbf74}
+main,nav{width:min(1180px,93%);margin:auto}nav,.line,.brand,.head,.between{display:flex;align-items:center;gap:12px}.between,.head{justify-content:space-between}
+header{border-bottom:1px solid var(--line);background:#0d141e}nav{height:74px}.brand{font-size:21px;font-weight:700;letter-spacing:-.7px;margin-right:auto}.brand svg{width:37px}.brand span{color:var(--mint)}
+button{cursor:pointer;font:inherit;color:inherit;background:none;border:1px solid var(--line);border-radius:11px;padding:8px 14px}button:hover,button:focus-visible{border-color:var(--mint)}
+#tag,.chip{background:#16322f;color:var(--mint);font-size:12px;border-radius:20px;padding:5px 11px;font-weight:650}
+.head{margin:26px 0 18px}h1,h2,p{margin:0}h1{font-size:30px;letter-spacing:-1px}h2{font-size:18px;letter-spacing:-.45px}small,.dim,footer{font-size:13px;color:var(--low)}
+#cards,.split,.feature{display:grid;gap:16px}#cards{grid-template-columns:repeat(auto-fit,minmax(min(280px,100%),1fr))}
+.card,.panel,.feature{border-radius:19px;border:1px solid var(--line);background:#111b28;padding:20px}
+.card{text-align:left;overflow:hidden;position:relative}.card[aria-pressed=true]{border-color:var(--mint);background:linear-gradient(125deg,#142c2f,#10222c)}
+.card strong{font-size:30px;letter-spacing:-.9px;display:block;margin:11px 0 3px}.card b{overflow-wrap:anywhere}
+.symbol{display:grid;place-items:center;min-width:32px;height:32px;font-size:16px;background:#224840;color:#66efcb;border-radius:10px;font-weight:bold}
+.card:nth-child(3n+2) .symbol{background:#273c5d;color:#93c4ff}.card:nth-child(3n) .symbol{background:#403462;color:#c9b0ff}
+.warn{color:var(--gold)}.good{color:var(--mint)}.chip.alert{color:var(--gold);background:#382c23}
+.feature{grid-template-columns:32% 1fr;margin:16px 0;align-items:center;padding:24px;background:radial-gradient(ellipse at 68% 100%,#12373355,transparent 58%),#101a26}
+#summary{padding-right:10px;overflow-wrap:anywhere}.kicker{color:var(--mint);font-weight:650;font-size:12px;letter-spacing:1.6px;text-transform:uppercase}
+#duration{font-size:38px;letter-spacing:-1px;line-height:1.2;margin:13px 0 4px;font-weight:bold}
+#notice{margin-top:15px;max-width:330px;font-size:14px;color:#c3d1e2}
+.graph{min-width:0}.graph svg{width:100%;display:block;overflow:visible}.graph .between{margin-bottom:5px}
+.split{grid-template-columns:1.1fr 1fr}.panel{min-width:0}.panel h2{padding-bottom:14px}
+.row{border-top:1px solid var(--line);padding:13px 0}.row:last-child{padding-bottom:0}.row b,.row small{display:block;overflow-wrap:anywhere}
+.row b{font-size:14px}.right{text-align:right;flex-shrink:0}.track{height:6px;border-radius:6px;background:#283645;margin:9px 0 6px;overflow:hidden}.track div{height:100%;background:currentColor;border-radius:6px}
+footer{padding:21px 0 30px}.head small{text-align:right}#stamp{display:block}.line{min-width:0}
+@media(max-width:850px){.split,.feature{grid-template-columns:1fr}#notice{max-width:none}#cards{grid-template-columns:1fr}.card{padding:14px 16px}.card strong{font-size:23px;margin-top:5px}.head{align-items:flex-start;flex-direction:column;gap:3px}.head small{text-align:left}.panel,.feature{padding:16px}nav{gap:7px;height:62px}.brand{font-size:17px;gap:6px}.brand svg{width:28px}#tag{font-size:10px;padding:4px 7px}nav button{padding:5px 9px}.graph small{font-size:11px}h1{font-size:24px}#duration{font-size:30px}.row .between small{font-size:11px}.row .between{gap:4px}.card .line{gap:7px}.chip{font-size:11px;flex-shrink:0}.row .right{max-width:46%}}
+</style></head>
+<body><header><nav><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#58e5be"/><path d="M7 29 18 10h5L13 29zm11 0 8-14 3 5-5 9zm10 0 3-5 3 5z" fill="#09231e"/></svg><div>VPS <span>Runway</span></div></div><span id="tag"></span><button id="lang"></button></nav></header>
+<main><div class="head"><h1 id="heading"></h1><small id="stamp"></small></div>
+<div id="cards"></div>
+<section class="feature"><div id="summary" aria-live="polite"></div><div class="graph" id="graph"></div></section>
+<div class="split"><section class="panel" id="charges"></section><section class="panel" id="traffic"></section></div>
+<footer id="foot"></footer></main>
+<script>
+const data=__REPORT__
+let ru=navigator.language.startsWith('ru'), selected=0
+const $=id=>document.getElementById(id)
+const t=(en,rs)=>ru?rs:en
+const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const num=(n,k=2)=>n.toLocaleString(t('en-US','ru-RU'),{maximumFractionDigits:k})
+const money=(a,n)=>n.toLocaleString(t('en-US','ru-RU'),{style:'currency',currency:a.currency,minimumFractionDigits:2,maximumFractionDigits:Math.abs(n)>0&&Math.abs(n)<0.01?9:2})
+const date=(s,full=false)=>new Date((data.timestamp+s)*1000).toLocaleString(t('en-GB','ru-RU'),{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hour12:false,...(full?{year:'numeric'}:{})})
+const span=s=>{
+ if(s===null)return t('No shortfall','Нет дефицита')
+ if(s===0)return t('Due now','Сейчас')
+ if(s<3600)return t('< 1 hour','< 1 часа')
+ const d=Math.floor(s/86400),h=Math.floor(s/3600)%24
+ return (d?num(d)+t('d ',' дн. '):'')+(h?h+t('h',' ч'):'')
+}
+const color=a=>a.stop!==null&&a.stop<604800?'warn':'good'
+function graph(a){
+ const w=660,h=148,m=1209600,top=Math.max(1,a.balance)
+ const x=s=>10+s/m*(w-20),y=v=>h-125*v/top
+ const last=a.curve[a.curve.length-1],end=x(last[0])
+ const path=a.curve.map(([s,v],i)=>(i?'L':'M')+x(s)+' '+y(v)).join(' ')
+ let labels=''
+ const mobile=innerWidth<600
+ for(const d of [0,3,7,10,14]){
+  if(mobile&&d!==0&&d!==7&&d!==14)continue
+  const p=x(d*86400)
+  labels+='<text x="'+p+'" y="179" fill="#9eafc5" font-size="'+(mobile?23:13)+'" text-anchor="'+(d===0?'start':d===14?'end':'middle')+'">'+(d?'+'+d+t('d',' дн.'):t('Now','Сейчас'))+'</text>'
+ }
+ const hit=a.stop!==null&&a.stop<=m
+ $('graph').innerHTML='<div class="between"><b>'+t('Balance forecast','Прогноз баланса')+'</b><small>'+esc(a.currency)+' · '+t('14 days','14 дней')+'</small></div>'+
+ '<svg role="img" aria-label="'+t('Projected balance over 14 days','Прогноз остатка за 14 дней')+'" viewBox="0 0 660 190"><defs><linearGradient id="fade" x2="0" y2="1"><stop stop-color="#58e5be" stop-opacity=".32"/><stop offset="1" stop-color="#58e5be" stop-opacity=".02"/></linearGradient></defs>'+
+ [23,65,107,148].map(v=>'<path d="M10 '+v+'H650" stroke="#304050" stroke-dasharray="4 5"/>').join('')+
+ '<path d="'+path+' L'+end+' 148 H10 Z" fill="url(#fade)"/><path d="'+path+'" stroke="#58e5be" stroke-width="3" stroke-linejoin="round" fill="none"/>'+
+ (hit?'<path d="M'+end+' 13V148" stroke="#ffbf74" stroke-dasharray="4 5"/>':'')+
+ '<circle cx="'+end+'" cy="'+y(last[1])+'" r="5" fill="'+(hit?'#ffbf74':'#58e5be')+'"/>'+labels+'</svg>'
+}
+function select(i){
+ selected=i
+ document.querySelectorAll('.card').forEach((el,k)=>el.setAttribute('aria-pressed',String(i===k)))
+ const a=data.accounts[i]
+ const when=a.stop===null?t('Known charges covered','Известные платежи покрыты'):a.stop>315360000?t('Over 10 years','Больше 10 лет'):date(a.stop,true)
+ const next=a.charges.filter(c=>c.seconds===a.stop)
+ $('summary').innerHTML='<div class="kicker">'+esc(a.name)+' · '+t('Runway','Запас средств')+'</div><div id="duration" class="'+color(a)+'">'+esc(span(a.stop))+'</div><div>'+when+'</div><p id="notice">'+
+ (next.length?t('Check funding before ','Проверьте баланс перед оплатой ')+esc(next.map(c=>c.name).join(', '))+'.':t('Based on the current daily rate and listed charges.','Расчёт по текущему тарифу и указанным платежам.'))+'</p>'
+ graph(a)
+}
+function render(){
+ document.documentElement.lang=t('en','ru')
+ $('lang').textContent=t('RU','EN')
+ $('tag').textContent=data.demo?t('Demo data','Пример'):t('Snapshot','Снимок')
+ $('heading').textContent=t('Hosting overview','Обзор хостингов')
+ $('stamp').textContent=t('As of ','Снимок на ')+date(0,true)+' · '+Intl.DateTimeFormat().resolvedOptions().timeZone
+ $('cards').innerHTML=data.accounts.map(a=>'<button class="card"><span class="between"><span class="line"><span class="symbol">'+esc(Array.from(a.name)[0])+'</span><b>'+esc(a.name)+'</b></span><span class="chip '+(color(a)==='warn'?'alert':'')+'">'+esc(span(a.stop))+'</span></span><strong>'+money(a,a.balance)+'</strong><span class="between"><small>'+money(a,a.daily)+t(' / day',' в сутки')+'</small><small>'+(a.source==='timeweb'?'API':t('Manual','Вручную'))+'</small></span></button>').join('')
+ document.querySelectorAll('.card').forEach((el,i)=>el.onclick=()=>select(i))
+ const list=data.accounts.flatMap(a=>a.charges.map(c=>({a,c}))).sort((x,y)=>x.c.seconds-y.c.seconds)
+ $('charges').innerHTML='<h2>'+t('Upcoming charges','Предстоящие платежи')+'</h2>'+(list.map(({a,c})=>'<div class="row between"><div><b>'+esc(c.name)+'</b><small>'+esc(a.name)+'</small></div><div class="right"><b class="'+(a.stop!==null&&a.stop<=c.seconds?'warn':'')+'">'+money(a,c.price)+'</b><small>'+date(c.seconds)+'</small></div></div>').join('')||'<small>'+t('No charges listed','Платежи не указаны')+'</small>')
+ const pools=data.accounts.flatMap(a=>a.traffic.map(q=>({a,q,p:q.used/q.limit*100}))).sort((x,y)=>y.p-x.p)
+ $('traffic').innerHTML='<h2>'+t('Traffic pools','Пакеты трафика')+'</h2>'+(pools.map(({a,q,p})=>'<div class="row"><div class="between"><b>'+esc(a.name)+' · '+esc(q.name)+'</b><b class="'+(p>=90?'warn':'good')+'">'+num(p,1)+'%</b></div><div class="track"><div class="'+(p>=90?'warn':'good')+'" style="width:'+Math.min(100,p)+'%"></div></div><div class="between"><small>'+num(q.used)+' / '+num(q.limit)+t(' GB',' ГБ')+'</small><small>'+num(Math.abs(q.limit-q.used))+t(' GB',' ГБ')+(p>100?t(' over',' сверх'):t(' left',' осталось'))+'</small></div></div>').join('')||'<small>'+t('No pools listed','Пакеты не указаны')+'</small>')
+ $('foot').textContent=t('Select an account to see its forecast. This snapshot does not refresh automatically or initiate payments.','Выберите счёт для прогноза. Снимок не обновляется автоматически. Платежи не выполняются.')
+ select(selected)
+}
+$('lang').onclick=()=>{ru=!ru;render()}
+window.addEventListener('resize',()=>graph(data.accounts[selected]))
+render()
+</script></body></html>

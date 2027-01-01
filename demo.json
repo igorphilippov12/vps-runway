@@ -1,0 +1,13 @@
+{
+  "accounts": [
+    {"name":"Northstar", "currency":"EUR", "balance":"42.80", "daily":"2.40",
+     "charges":[{"name":"Stockholm · API","hours":42,"price":"14.00"},{"name":"Frankfurt · Storage","hours":112,"price":"21.00"}],
+     "traffic":[{"name":"EU shared pool","limit_gb":5000,"used_gb":4635}]},
+    {"name":"Harbor", "currency":"USD", "balance":"68.25", "daily":"3.50",
+     "charges":[{"name":"Singapore · Edge","hours":174,"price":"18.00"}],
+     "traffic":[{"name":"Singapore · Edge","limit_gb":2000,"used_gb":1270}]},
+    {"name":"Polar Grid","currency":"GBP","balance":"94.00","daily":"1.75",
+     "charges":[{"name":"London · Build","hours":264,"price":"29.00"}],
+     "traffic":[{"name":"London · Build","limit_gb":3000,"used_gb":780}]}
+  ]
+}

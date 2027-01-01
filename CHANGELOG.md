@@ -1,0 +1,14 @@
+# Changelog
+
+## 0.1.0
+
+- Forecast the first funding gap across independent wallets with continuous spend and timed charges.
+- View balances, a 14-day chart and bandwidth pools offline in English or Russian.
+- Read manual JSON or a Timeweb Cloud account summary.
+- Check a threshold in scripts and preview optional Telegram alerts.
+
+## Ideas for contributions
+
+- Import CSV exports from providers using documented formats and synthetic fixtures.
+- Allow billing tiers with explicit effective dates.
+- Add a notification cooldown that persists across scheduled runs.

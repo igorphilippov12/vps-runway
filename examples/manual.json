@@ -1,0 +1,6 @@
+{
+  "accounts": [
+    {"name":"My hosting","currency":"EUR","balance":"23.50","daily":"1.25",
+     "traffic":[{"name":"Shared pool","used_gb":820,"limit_gb":1000}]}
+  ]
+}

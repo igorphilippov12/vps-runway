@@ -1,0 +1,88 @@
+# VPS Runway
+
+**When will your next server renewal exceed your balance?** See the first funding gap for each hosting account, even when hourly charges and fixed renewals share one wallet.
+
+[**Download offline demo**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.1.0/vps-runway-demo.html) · [Русский](README.ru.md) · [Mobile preview](docs/en-mobile.png) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+
+![VPS Runway dashboard showing three fictional accounts, a stepped balance forecast, upcoming renewals and traffic pools](docs/en.png)
+
+### Try it in 30 seconds
+
+Download the source, unpack it and run this from the project directory with Python 3.10 or later.
+
+```sh
+python runway.py
+```
+
+Open **report.html** in a browser. Click any account to change the chart. The fictional demo works offline. No packages, account, database or server required. Use the language button for English or Russian.
+
+### Why simple division misses renewals
+
+The demo starts Northstar at €42.80, burning €2.40 per day. That looks like nearly 18 days. A €14 renewal lands after 42 hours. By hour 112 the balance is €17.60, too little for the next €21 charge. Runway flags **4 days 16 hours**. The forecast stops at that event. A declined charge is never treated as a successful payment.
+
+| Input | What happens |
+| --- | --- |
+| Hourly or daily spend | Assumes a constant rate between charges |
+| Simultaneous renewals | Checks the combined cost against one wallet |
+| Different currencies | Calculates each account independently, without exchange rates |
+| Shared bandwidth | Enter one pool once, even if several servers use it |
+
+### Use your own figures
+
+Copy [examples/manual.json](examples/manual.json) **outside the repository**. Enter today's balances and future charges. This sample illustrates the format. Replace the sample date before use.
+
+```json
+{
+  "accounts": [{
+    "name": "Hosting",
+    "currency": "EUR",
+    "balance": "42.80",
+    "daily": "2.40",
+    "charges": [{"name": "Storage", "due": "2030-01-15T12:00:00+01:00", "price": "21"}],
+    "traffic": [{"name": "EU", "used_gb": 4635, "limit_gb": 5000}]
+  }]
+}
+```
+
+```sh
+python runway.py ../my.local.json -o ../report.html
+python runway.py ../my.local.json --json
+python runway.py ../my.local.json --check 72 -o ../report.html
+```
+
+Use a unique account name, a three-letter currency code and decimal strings for money. Set daily to zero for fixed renewals only. Charges are one-time events within the next ten years, with explicit time zones. Enter each renewal once. Remove paid charges and refresh manual balances before rerunning. The browser shows dates in local time. Reports are snapshots. The chart spans 14 days while the calculation includes later scheduled charges. Times are estimates rounded down to whole seconds. A zero balance with no further costs has no projected shortfall.
+
+**Exit codes** · 0 success · 1 invalid data or provider failure · 2 funding risk within the requested hours or invalid CLI syntax. A failed refresh can leave an older report on disk. Check its timestamp.
+
+### Optional connections
+
+**Timeweb Cloud** · Set `TIMEWEB_TOKEN` through your environment or a secret manager with the narrowest available permissions. Run `python runway.py examples/timeweb.json`. This adapter makes one authenticated GET to the [account finances endpoint](https://timeweb.cloud/tutorials/cloud/timeweb-cloud-api-poleznye-skripty-dlya-avtomatizacii-rutiny) and multiplies hourly cost by 24. It imports the balance and rate only. Do not double-count the same spending in another entry. Tested with a simulated response.
+
+**Telegram** · Preview warnings in the terminal first.
+
+```sh
+python alerts.py ../my.local.json --hours 72 --percent 90
+```
+
+To deliver a single summary, configure `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, then explicitly append `--send`. Messages include account or pool names, estimated dates and usage percentages. Each run can send a new summary. There is no background job, deduplication or automatic retry.
+
+### Containers and tests
+
+```sh
+docker build -t vps-runway .
+docker run --rm --network none vps-runway
+python -m unittest -v
+```
+
+The container defaults to demo JSON on stdout. To render a manual report on Linux, mount a read-only input file and a writable output directory.
+
+```sh
+mkdir -p out
+docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD/examples/manual.json:/input.json:ro" -v "$PWD/out:/out" vps-runway /input.json -o /out/report.html
+```
+
+### Privacy and limits
+
+Keep reports private. A report contains all displayed account details and is readable by anyone who has the file. The HTML has no remote dependencies. The CLI has no payment operations. Provider discounts, variable rates, future credits and unlisted renewals can change the actual date. The tool does not enforce provider limits.
+
+**Status** · Initial preview. Contributions with anonymized examples and tests are welcome.

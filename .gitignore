@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env*
+*.local.json
+*.private.json
+config.json
+report*.html
+out/
+*.log
+*.key
+*.pem
+.DS_Store
