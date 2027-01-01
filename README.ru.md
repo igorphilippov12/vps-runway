@@ -2,6 +2,8 @@
 
 # VPS Runway
 
+[▶ Видео за 16 секунд](https://igorphilippov12.github.io/vps-runway/runway-ru.mp4)
+
 [**Открыть калькулятор**](https://igorphilippov12.github.io/vps-runway/ru.html) · [**Калькулятор трафика**](https://igorphilippov12.github.io/vps-runway/traffic-ru.html) · [**Демо хостингов**](https://igorphilippov12.github.io/vps-runway/demo.html) · [**Демо бюджетов**](https://igorphilippov12.github.io/vps-runway/budgets.html)
 
 **Когда на продление сервера впервые не хватит денег?** Прогноз по каждому хостингу с учётом суточного расхода и разовых платежей.
