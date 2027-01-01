@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Forecast your next VPS funding gap. Try a free, local calculator for prepaid cloud balances and server renewals.">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta property="og:image" content="https://igorphilippov12.github.io/vps-runway/cover.png">
+<meta name="theme-color" content="#070f18">
+<link rel="icon" href="logo.svg">
+<title>VPS Runway · Hosting cost calculator</title>
+<link rel="stylesheet" href="site.css">
+<script src="forecast.js" defer></script>
+<script src="site.js" defer></script>
+</head>
+<body>
+<header><nav>
+<a class="brand" href="./"><img src="logo.svg" width="32" height="32" alt="">VPS <em>Runway</em></a>
+<a class="wide" href="#calculator" data-ru="Калькулятор">Calculator</a>
+<a href="https://github.com/igorphilippov12/vps-runway">GitHub ↗</a>
+<button id="lang" type="button">RU</button>
+</nav></header>
+<main>
+<section class="hero">
+<div class="art"></div>
+<div class="intro">
+<div class="label">OPEN SOURCE &nbsp; / &nbsp; MIT</div>
+<h1 data-ru="На сколько хватит баланса?">How long will your balance last?</h1>
+<p data-ru="Учтите ежедневные расходы и продления серверов. Узнайте, на какой платёж впервые не хватит денег.">Combine daily costs with server renewals to find the first payment your balance won't cover.</p>
+<div class="actions"><a class="button primary" href="demo.html" data-ru="Открыть демо →">Open live demo →</a>
+<a class="button" href="https://github.com/igorphilippov12/vps-runway/releases/latest" data-ru="Скачать ↓">Download ↓</a></div>
+</div>
+</section>
+<section id="calculator">
+<div class="heading"><h2 data-ru="Проверьте свой сценарий">Try your own numbers</h2><button id="reset" type="button" data-ru="Вернуть пример">Reset example</button></div>
+<div class="workspace">
+<div class="inputs">
+<div class="pair">
+<label><span data-ru="Баланс">Balance</span><input id="cash" inputmode="decimal" maxlength="12" value="42.80" autocomplete="off"></label>
+<label><span data-ru="В сутки">Daily spend</span><input id="daily" inputmode="decimal" maxlength="12" value="2.40" autocomplete="off"></label>
+</div>
+<div class="heading"><h3 data-ru="Разовые продления">One-off renewals</h3><button id="add" type="button" data-ru="+ Добавить">+ Add</button></div>
+<div class="renewals"><span data-ru="Через сколько часов">Hours from now</span><span data-ru="Сумма">Amount</span></div>
+<div id="items"></div>
+<small data-ru="Все суммы в одной валюте. Расчёт выполняется в браузере. Введённые числа не отправляются на сервер.">Use one currency throughout. Calculations run locally. Your numbers stay in this browser.</small>
+</div>
+<div class="forecast" aria-live="polite">
+<div class="label" data-ru="ПЕРВЫЙ ДЕФИЦИТ">FIRST FUNDING GAP</div>
+<div id="duration"></div>
+<div id="reason"></div>
+<div id="plot"></div>
+<div class="axis"><span data-ru="Сейчас">Now</span><span data-ru="7 дней">7 days</span><span data-ru="14 дней">14 days</span></div>
+<p id="explain"></p>
+</div>
+</div>
+</section>
+<section class="more">
+<article><h3 data-ru="Офлайн-отчёт">Offline dashboard</h3><p data-ru="Создайте HTML-файл из JSON с помощью Python 3.10+. Откройте его на компьютере или телефоне.">Turn JSON into an HTML report with Python 3.10+. Open the file on desktop or mobile.</p><a id="guide" href="https://github.com/igorphilippov12/vps-runway#readme" data-ru="Инструкция →">Quick start →</a></article>
+<article><h3 data-ru="Три облачных сервиса">Three cloud providers</h3><p data-ru="В CLI можно читать баланс Timeweb и следить за бюджетом DigitalOcean и Linode. На сайте ключи не нужны.">Use the CLI for Timeweb balances and DigitalOcean or Linode budgets. This site never asks for keys.</p><a href="budgets.html" data-ru="Пример бюджетов →">Budget demo →</a></article>
+<article><h3 data-ru="Проверьте расчёт">Test the forecast</h3><p data-ru="Если результат удивил, опишите пример с вымышленными числами. Не присылайте ключи и данные аккаунтов.">Unexpected result? Share a small example with fictional numbers. Keep keys and account details private.</p><a href="https://github.com/igorphilippov12/vps-runway/issues/new?template=feedback.md" data-ru="Оставить отзыв ↗">Give feedback ↗</a></article>
+</section>
+</main>
+<footer><span>VPS Runway</span><span data-ru="Прогноз приблизительный. Платежи не выполняются.">Estimates only. No payments are made.</span></footer>
+</body></html>
