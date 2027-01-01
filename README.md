@@ -6,7 +6,7 @@
 
 **When will your next server renewal exceed your balance?** See the first funding gap for each hosting account, even when hourly charges and fixed renewals share one wallet.
 
-[**Download offline demo**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.2.0/vps-runway-demo.html) · [Русский](README.ru.md) · [Mobile preview](docs/en-mobile.png) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
+[**Download offline demo**](https://github.com/igorphilippov12/vps-runway/releases/download/v0.3.0/vps-runway-demo.html) · [Русский](README.ru.md) · [Mobile preview](docs/en-mobile.png) · [Contributing](CONTRIBUTING.md) · [MIT](LICENSE)
 
 ![VPS Runway dashboard showing three fictional accounts, a stepped balance forecast, upcoming renewals and traffic pools](docs/en.png)
 
@@ -73,7 +73,7 @@ Copy [examples/budgets.json](examples/budgets.json) outside this folder. Delete 
 python runway.py ../budgets.local.json
 ```
 
-[Download the offline budget example](https://github.com/igorphilippov12/vps-runway/releases/download/v0.2.0/vps-runway-budgets.html) to see both modes without credentials.
+[Download the offline budget example](https://github.com/igorphilippov12/vps-runway/releases/download/v0.3.0/vps-runway-budgets.html) to see both modes without credentials.
 
 ### Optional connections
 
@@ -85,7 +85,22 @@ python runway.py ../budgets.local.json
 python alerts.py ../my.local.json --hours 72 --percent 90
 ```
 
-To deliver a single summary, configure `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`, then explicitly append `--send`. Messages include account or pool names, estimated dates and usage percentages. Each run can send a new summary. There is no background job, deduplication or automatic retry.
+To deliver one summary, set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` in your environment. Append `--send` only when you want to send messages. Telegram receives account or pool names, estimated dates and usage percentages.
+
+#### Scheduled checks without repeated notifications
+
+Run this command from your scheduler, using absolute paths and one dedicated state file per configuration.
+
+```sh
+python alerts.py ../my.local.json --send --state ../runway.sqlite
+```
+
+- A new risk triggers a summary. Runway alerts again when funding reaches 24 hours, then zero. Traffic alerts escalate at 100%. The default entry thresholds are 72 hours and 90%.
+- A healthy check silently clears the condition. A later recurrence can notify again. Keep account names stable and pool names unique within each account.
+- Reminders are off by default. Add `--remind-hours 24` for a daily reminder while a risk persists. The option does not schedule checks.
+- Without `--state`, every `--send` run can notify. Without `--send`, preview always shows all current risks and never changes the ledger.
+
+Use a private local folder for SQLite. It stores fingerprints of bot ID, destination and alert keys, plus severity and time. Overlapping checks use a transaction. If the provider or Telegram fails, sent state is not committed. A lost acknowledgment after actual delivery can still cause duplicates. A manual JSON file needs fresh inputs before each check.
 
 ### Containers and tests
 

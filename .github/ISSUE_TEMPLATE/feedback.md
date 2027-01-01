@@ -1,17 +1,16 @@
 ---
 name: Try the offline preview
-about: Tell us which forecast was useful, confusing or inaccurate
+about: Share a calculation example or suggest an improvement
 title: "[Feedback] "
 ---
 
-Please do not include personal or account information, real balances, access tokens, logs or private screenshots. Use fictional numbers.
+<!-- Do not share real balances, access tokens, logs or private screenshots. Use fictional numbers. -->
 
-### Which preview or input did you try?
-Offline renewals / offline budgets / manual JSON / other
+### What did you try?
+<!-- Example: browser calculator, English, mobile. -->
 
-### What did you expect to see?
+### What worked or surprised you?
+<!-- For calculation issues include fictional input, expected result and actual result. -->
 
-### What did the tool show instead?
-
-### Optional context
-Language, browser, operating system and version. If reporting a calculation issue, add a small fictional example.
+### What would you change?
+<!-- One specific improvement helps us reproduce and prioritize the issue. -->

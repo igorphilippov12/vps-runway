@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+- Add opt-in SQLite state to Telegram checks with separate funding and traffic escalation, quiet recovery and optional reminders.
+- Include the bilingual web calculator, two demo pages and a Python/JavaScript parity check.
+- Keep feedback prompts out of submitted issue descriptions.
+
 ## 0.2.0
 
 - Forecast a user-defined USD budget from DigitalOcean usage or Linode's estimated invoice.
@@ -17,4 +23,4 @@
 
 - Import CSV exports from providers using documented formats and synthetic fixtures.
 - Allow billing tiers with explicit effective dates.
-- Add a notification cooldown that persists across scheduled runs.
+- Add configurable recovery margins for fluctuating balances.
