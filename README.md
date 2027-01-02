@@ -79,6 +79,16 @@ python runway.py ../my.local.json --check 72 -o ../report.html
 
 Use a unique account name, a three-letter currency code and decimal strings for money. Set daily to zero for fixed renewals only. Charges are one-time events within the next ten years, with explicit time zones. Enter each renewal once. Remove paid charges and refresh manual balances before rerunning. The browser shows dates in local time. Reports are snapshots. The chart spans 14 days while the calculation includes later scheduled charges. Times are estimates rounded down to whole seconds. A zero balance with no further costs has no projected shortfall.
 
+#### Shared traffic pool example
+
+Suppose two servers share one provider allowance: the first has used 120 GB, the second 80 GB, against a single 1000 GB quota. Add the usage together and record the pool once in that account's `traffic` list, starting from [examples/manual.json](examples/manual.json):
+
+```json
+"traffic": [{"name": "Shared pool", "used_gb": 200, "limit_gb": 1000}]
+```
+
+Do not add one entry per server with the full 1000 GB limit on each: the report would show two pools and count the quota twice. One combined entry gives one row — 200 GB used and 800 GB remaining. You can check the linked example's format with `python runway.py examples/manual.json --json`. Keep API keys and provider account details out of the example; the figures above are fictional.
+
 **Exit codes** · 0 success · 1 invalid data or provider failure · 2 funding risk within the requested hours or invalid CLI syntax. A failed refresh can leave an older report on disk. Check its timestamp.
 
 ### Monthly renewals in the CLI
