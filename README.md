@@ -87,7 +87,7 @@ Suppose two servers share one provider allowance: the first has used 120 GB, the
 "traffic": [{"name": "Shared pool", "used_gb": 200, "limit_gb": 1000}]
 ```
 
-Do not add one entry per server with the full 1000 GB limit on each: the report would show two pools and count the quota twice. One combined entry gives one row — 200 GB used and 800 GB remaining. You can check the linked example's format with `python runway.py examples/manual.json --json`. Keep API keys and provider account details out of the example; the figures above are fictional.
+Do not add one entry per server with the full 1000 GB limit on each: the report would show two pools and count the quota twice. One combined entry gives one row — 200 GB used and 800 GB remaining. From the project root, run `python runway.py examples/manual.json -o report.html` and open `report.html`. Traffic pools should show a single row at 20%. Run `python runway.py examples/manual.json --json` to see the `used` and `limit` values. Keep API keys and provider account details out of the example; the figures above are fictional.
 
 **Exit codes** · 0 success · 1 invalid data or provider failure · 2 funding risk within the requested hours or invalid CLI syntax. A failed refresh can leave an older report on disk. Check its timestamp.
 
